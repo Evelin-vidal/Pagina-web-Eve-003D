@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evelin Vidal | Portafolio Profesional</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        // Paleta Pastel Inspirada en Deku
+                        'deku': {
+                            'bg': '#f8fafc', // slate-50
+                            'pelo': '#A7F3D0', // emerald-200 (Pastel Green)
+                            'traje': '#6EE7B7', // emerald-300 (Slightly darker pastel)
+                            'acento': '#FCA5A5', // red-300 (Pastel Red for gloves/shoes)
+                            'dark': '#1E293B',   // slate-800 (Text)
+                            'muted': '#64748b'   // slate-500 (Subtitles)
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #f8fafc; color: #1E293B; overflow-x: hidden;}
+        
+        /* Estilo para la barra de scroll */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #A7F3D0; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6EE7B7; }
+
+        /* Corrección para saltos de ancla con navbar fijo */
+        section { scroll-margin-top: 80px; }
+
+        /* Loader simple */
+        [v-cloak] { display: none; }
+    </style>
+</head>
+<body class="font-sans antialiased text-deku-dark">
+
+    <div id="app" v-cloak>
+
+        <nav class="fixed top-0 z-50 w-full bg-white/90 backdrop-blur-sm border-b border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-20">
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="text-2xl font-bold">
+                            <span class="text-deku-dark">Evelin</span>
+                            <span class="text-deku-traje">Vidal</span>
+                        </span>
+                    </div>
+
+                    <div class="hidden md:flex items-center space-x-6">
+                        <a v-for="item in menuItems" :key="item.name" :href="item.href" 
+                           class="text-deku-dark hover:text-deku-traje font-medium transition-colors duration-200">
+                            {{ item.name }}
+                        </a>
+                        <a href="#contacto" class="bg-deku-acento text-white px-5 py-2.5 rounded-full font-semibold hover:bg-red-400 transition shadow-sm">
+                            Contáctame
+                        </a>
+                    </div>
+
+                    <div class="md:flex items-center hidden"> </div>
+                    <div class="md:hidden flex items-center">
+                        <button @click="isMobileMenuOpen = !isMobileMenuOpen" class="text-deku-dark p-2 rounded-md hover:bg-slate-100 focus:outline-none">
+                            <i data-lucide="menu" v-if="!isMobileMenuOpen"></i>
+                            <i data-lucide="x" v-else></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <transition
+                enter-active-class="transition ease-out duration-200"
+                enter-from-class="opacity-0 -translate-y-2"
+                enter-to-class="opacity-100 translate-y-0"
+                leave-active-class="transition ease-in duration-150"
+                leave-from-class="opacity-100 translate-y-0"
+                leave-to-class="opacity-0 -translate-y-2"
+            >
+                <div v-show="isMobileMenuOpen" class="md:hidden bg-white border-b border-slate-100 shadow-lg">
+                    <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                        <a v-for="item in menuItems" :key="item.name" :href="item.href" 
+                           @click="isMobileMenuOpen = false"
+                           class="block px-3 py-2.5 rounded-md text-base font-medium text-deku-dark hover:bg-deku-pelo/30 hover:text-deku-traje transition">
+                            {{ item.name }}
+                        </a>
+                        <a href="#contacto" @click="isMobileMenuOpen = false" class="block w-full text-center bg-deku-acento text-white px-5 py-3 rounded-md font-semibold mt-4">
+                            Contáctame
+                        </a>
+                    </div>
+                </div>
+            </transition>
+        </nav>
+
+        <section id="inicio" class="pt-32 pb-20 md:pt-40 md:pb-32 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+                <div class="md:w-3/5 text-center md:text-left md:pr-10" data-aos="fade-right">
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-deku-pelo/40 text-emerald-900 mb-4 border border-deku-pelo">
+                        <i data-lucide="sparkles" class="w-4 h-4 mr-2"></i>
+                        Futura Ingeniera en Informática
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-deku-dark leading-tight">
+                        Hola, soy Evelin,<br>
+                        <span class="text-deku-traje">una líder</span> que programa.
+                    </h1>
+                    <p class="mt-6 text-xl text-deku-muted max-w-3xl">
+                        De cuidar vidas a escribir código. Fusionando la disciplina de la salud, la energía del deporte y el liderazgo nato con la innovación tecnológica en Duoc UC.
+                    </p>
+                    <div class="mt-10 flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                        <a href="#trayectoria" class="inline-flex items-center justify-center px-8 py-3.5 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-deku-dark hover:bg-slate-700 transition duration-150">
+                            Ver Trayectoria
+                            <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                        </a>
+                        <a href="#habilidades" class="inline-flex items-center justify-center px-8 py-3.5 border border-slate-200 text-base font-semibold rounded-full text-deku-dark bg-slate-50 hover:bg-slate-100 transition duration-150">
+                            Mis Habilidades
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-2/5 mt-16 md:mt-0 flex justify-center relative" data-aos="fade-left">
+                    <div class="absolute inset-0 bg-deku-pelo rounded-full filter blur-3xl opacity-30 transform scale-110"></div>
+                    <img src="https://i.pinimg.com/736x/da/68/22/da6822d7e374e7bb44b5ccb65cdeb766.jpg" 
+                         alt="Evelin Vidal - Foto de Perfil" 
+                         class="relative rounded-full w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-white shadow-2xl ring-4 ring-deku-pelo/50">
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre-mi" class="py-20 md:py-28 bg-deku-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div data-aos="fade-up">
+                        <h2 class="text-sm font-semibold text-deku-traje uppercase tracking-wide">Más que una estudiante</h2>
+                        <p class="mt-2 text-4xl font-extrabold text-deku-dark">Trayectoria Multidisciplinaria</p>
+                        <div class="mt-3 w-20 h-1.5 bg-deku-acento rounded-full"></div>
+                    </div>
+                    <div class="text-deku-muted text-lg space-y-4" data-aos="fade-up" data-aos-delay="100">
+                        <p>Siempre he creído en la excelencia. Fui el **mejor promedio** en enseñanza básica y media, lo que forjó mi base intelectual.</p>
+                        <p>Mi espíritu inquieto me llevó al **liderazgo** (Tesorera, Presidenta, Centro de Alumnos) y al **deporte**, donde soy medallista en fútbol. Esta combinación me enseñó disciplina, trabajo en equipo y gestión bajo presión.</p>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+                    <div v-for="(card, index) in aboutCards" :key="index" 
+                         class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow"
+                         data-aos="zoom-in" :data-aos-delay="index * 100">
+                        <div :class="`w-14 h-14 rounded-2xl flex items-center justify-center ${card.bgColor} ${card.textColor} mb-6`">
+                            <i :data-lucide="card.icon" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-deku-dark">{{ card.title }}</h3>
+                        <p class="mt-3 text-deku-muted">{{ card.description }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="habilidades" class="py-20 md:py-28 bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-sm font-semibold text-deku-traje uppercase tracking-wide" data-aos="fade-up">Herramientas & Tecnologías</h2>
+                <p class="mt-2 text-4xl font-extrabold text-deku-dark" data-aos="fade-up" data-aos-delay="100">Mi Stack Técnico</p>
+                
+                <div class="mt-16 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <div v-for="(skill, index) in skills" :key="skill.name" 
+                         class="flex flex-col items-center p-6 bg-deku-bg rounded-2xl border border-slate-100 hover:border-deku-pelo transition-all group"
+                         data-aos="fade-up" :data-aos-delay="index * 50">
+                        <div class="w-16 h-16 flex items-center justify-center text-deku-muted group-hover:text-deku-traje transition-colors duration-300">
+                            <i :data-lucide="skill.icon" class="w-10 h-10 stroke-[1.5]" v-if="skill.icon"></i>
+                            <span class="text-3xl font-black opacity-40" v-else>{{ skill.abbr }}</span>
+                        </div>
+                        <span class="mt-4 font-semibold text-deku-dark text-sm">{{ skill.name }}</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="trayectoria" class="py-20 md:py-28 bg-deku-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-sm font-semibold text-deku-traje uppercase tracking-wide" data-aos="fade-up">Mi Camino</h2>
+                    <p class="mt-2 text-4xl font-extrabold text-deku-dark" data-aos="fade-up" data-aos-delay="100">Línea de Tiempo Profesional</p>
+                </div>
+
+                <div class="relative wrap overflow-hidden p-10 h-full">
+                    <div class="absolute border-2-2 border-dashed absolute h-full border-deku-pelo border-opacity-50" style="left: 50%"></div>
+                    
+                    <div v-for="(event, index) in timeline" :key="index" 
+                         :class="`mb-12 flex justify-between items-center w-full ${index % 2 === 0 ? 'right-items' : 'flex-row-reverse left-items'}`"
+                         data-aos="fade-up">
+                        <div class="order-1 w-5/12"></div>
+                        <div class="z-20 flex items-center order-1 bg-deku-traje shadow-xl w-10 h-10 rounded-full border-4 border-white">
+                            <i :data-lucide="event.icon" class="w-5 h-5 text-white mx-auto"></i>
+                        </div>
+                        <div :class="`order-1 bg-white rounded-3xl shadow-sm border border-slate-100 w-5/12 px-8 py-6 transform transition hover:scale-105 ${index % 2 === 0 ? 'hover:border-l-deku-acento border-l-4' : 'hover:border-r-deku-acento border-r-4'}`">
+                            <span class="font-bold text-deku-muted text-sm">{{ event.date }}</span>
+                            <h3 class="mt-1 font-extrabold text-deku-dark text-xl">{{ event.title }}</h3>
+                            <h4 class="text-deku-traje font-semibold text-md">{{ event.subtitle }}</h4>
+                            <p class="mt-3 text-sm leading-snug tracking-wide text-deku-muted text-opacity-100">{{ event.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos" class="py-20 md:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-16">
+                    <div data-aos="fade-right">
+                        <h2 class="text-sm font-semibold text-deku-traje uppercase tracking-wide">Portafolio</h2>
+                        <p class="mt-2 text-4xl font-extrabold text-deku-dark">Proyectos Destacados</p>
+                    </div>
+                    <div class="mt-6 md:mt-0 flex items-center space-x-2 bg-deku-bg p-1.5 rounded-full border border-slate-100" data-aos="fade-left">
+                        <button v-for="tech in projectFilters" :key="tech"
+                                @click="activeFilter = tech"
+                                :class="`px-5 py-2.5 rounded-full text-sm font-medium transition ${activeFilter === tech ? 'bg-white text-deku-traje shadow' : 'text-deku-muted hover:text-deku-dark'}`">
+                            {{ tech }}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <transition-group name="list" tag="div" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:col-span-2 lg:col-span-3">
+                    <div v-for="(project, index) in filteredProjects" :key="project.id" 
+                         class="bg-white rounded-3xl border border-slate-100 overflow-hidden flex flex-col group hover:border-deku-pelo/50 hover:shadow-lg transition-all duration-300"
+                         data-aos="fade-up" :data-aos-delay="index * 100">
+                        <div class="h-48 bg-deku-pelo/20 flex items-center justify-center border-b border-slate-100 overflow-hidden">
+                            <i data-lucide="code-xml" class="w-16 h-16 text-deku-traje opacity-60 transform group-hover:scale-110 transition"></i>
+                        </div>
+                        <div class="p-7 flex-grow flex flex-col">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span v-for="tag in project.tags" :key="tag" class="px-3 py-1 text-xs font-medium rounded-full bg-deku-bg text-deku-muted border border-slate-100">
+                                    {{ tag }}
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-deku-dark group-hover:text-deku-traje transition">{{ project.title }}</h3>
+                            <p class="mt-2 text-deku-muted text-sm flex-grow">{{ project.description }}</p>
+                            <div class="mt-6 flex items-center gap-4 text-sm font-medium pt-5 border-t border-slate-100">
+                                <a :href="project.github" class="text-deku-dark hover:text-deku-acento flex items-center">
+                                    <i data-lucide="github" class="w-4 h-4 mr-1.5"></i>
+                                    Código
+                                </a>
+                                <a :href="project.demo" class="text-deku-dark hover:text-deku-acento flex items-center">
+                                    <i data-lucide="external-link" class="w-4 h-4 mr-1.5"></i>
+                                    Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    </transition-group>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="py-20 md:py-28 bg-deku-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-3 gap-12 bg-white p-10 md:p-16 rounded-[2rem] shadow-xl shadow-slate-100 border border-slate-100">
+                    
+                    <div class="lg:col-span-1" data-aos="fade-right">
+                        <h2 class="text-4xl font-extrabold text-deku-dark">¡Hablemos!</h2>
+                        <p class="mt-4 text-deku-muted">¿Tienes un proyecto en mente o buscas una profesional con una visión única que une Salud, Liderazgo y Tecnología? Estoy lista para el desafío.</p>
+                        
+                        <div class="mt-10 space-y-6 text-deku-dark">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-deku-pelo/40 flex items-center justify-center text-deku-traje">
+                                    <i data-lucide="mail"></i>
+                                </div>
+                                <span class="font-medium">e.vidal@duocuc.cl</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-deku-pelo/40 flex items-center justify-center text-deku-traje">
+                                    <i data-lucide="map-pin"></i>
+                                </div>
+                                <span class="font-medium">Región Metropolitana, Chile</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-12 pt-8 border-t border-slate-100">
+                            <p class="text-sm font-semibold text-deku-muted uppercase mb-4">Encuéntrame en</p>
+                            <div class="flex items-center gap-4">
+                                <a href="#" class="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-deku-muted hover:bg-deku-dark hover:text-white transition group">
+                                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                </a>
+                                <a href="#" class="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-deku-muted hover:bg-deku-dark hover:text-white transition group">
+                                    <i data-lucide="github" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 bg-deku-bg/50 p-8 rounded-3xl border border-slate-100" data-aos="fade-left">
+                        <form class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-deku-dark mb-1.5">Nombre</label>
+                                <input type="text" placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-deku-pelo focus:border-deku-traje outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-deku-dark mb-1.5">Email</label>
+                                <input type="email" placeholder="tu@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-deku-pelo focus:border-deku-traje outline-none transition">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-sm font-medium text-deku-dark mb-1.5">Mensaje</label>
+                                <textarea rows="4" placeholder="¿En qué puedo ayudarte?" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-deku-pelo focus:border-deku-traje outline-none transition"></textarea>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <button type="button" class="w-full bg-deku-traje text-deku-dark font-semibold py-3.5 rounded-xl hover:bg-deku-pelo transition shadow-sm border border-emerald-300">
+                                    Enviar Mensaje (Solo Visual)
+                                </button>
+                                <p class="text-xs text-deku-muted text-center mt-3">* Este formulario es demostrativo y no envía correos actualmente.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-10 bg-deku-dark text-white/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p class="font-bold text-xl text-white mb-2">Evelin Vidal</p>
+                <p class="text-sm">Ingeniería en Informática | Salud | Liderazgo</p>
+                <p class="mt-6 text-xs text-white/50">&copy; {{ currentYear }} Evelin Vidal. Todos los derechos reservados. Hecho con Vue 3 y Tailwind.</p>
+            </div>
+        </footer>
+
+    </div> <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        const { createApp, ref, computed, onMounted } = Vue;
+
+        createApp({
+            setup() {
+                // --- ESTADO REACREATIVO ---
+                const isMobileMenuOpen = ref(false);
+                const currentYear = new Date().getFullYear();
+                const activeFilter = ref('Todos');
+
+                // --- DATOS ESTÁTICOS ---
+                const menuItems = [
+                    { name: 'Inicio', href: '#inicio' },
+                    { name: 'Sobre Mí', href: '#sobre-mi' },
+                    { name: 'Habilidades', href: '#habilidades' },
+                    { name: 'Trayectoria', href: '#trayectoria' },
+                    { name: 'Proyectos', href: '#proyectos' },
+                ];
+
+                const aboutCards = [
+                    { icon: 'award', title: 'Excelencia Académica', description: 'Mejor promedio histórico en enseñanza básica y media.', bgColor: 'bg-deku-pelo/40', textColor: 'text-emerald-900' },
+                    { icon: 'users', title: 'Liderazgo Nato', description: 'Presidenta, Tesorera y Centro de Alumnos. Gestión de equipos.', bgColor: 'bg-deku-acento/30', textColor: 'text-red-900' },
+                    { icon: 'medal', title: 'Disciplina Deportiva', description: 'Medallista en fútbol femenino. Constancia y energía.', bgColor: 'bg-slate-100', textColor: 'text-slate-800' },
+                ];
+
+                const skills = [
+                    { name: 'Python', icon: null, abbr: 'Py' }, // Usando ABBR por falta de logo oficial en Lucide
+                    { name: 'JavaScript', icon: null, abbr: 'JS' },
+                    { name: 'HTML5', icon: 'file-code' },
+                    { name: 'CSS3', icon: 'palette' },
+                    { name: 'Git', icon: 'git-branch' },
+                    { name: 'GitHub', icon: 'github' },
+                    { name: 'VS Code', icon: 'code' },
+                    { name: 'Excel', icon: 'file-spreadsheet' },
+                    { name: 'PowerPoint', icon: 'presentation' },
+                    { name: 'Word', icon: 'file-text' },
+                    { name: 'Canva', icon: 'brush' },
+                ];
+
+                const timeline = [
+                    { date: '2013 - 2025', title: 'Educación Básica y Media', subtitle: 'Excelencia y Liderazgo', description: 'Mejor promedio, Tesorera, Presidenta de curso y Centro de Alumnos. Medallista en fútbol.', icon: 'school' },
+                    { date: '2024 - 2025', title: 'Técnico en Enfermería', subtitle: 'Nivel Medio (Titulación)', description: 'Formación en salud, cuidado de pacientes y trabajo bajo presión simultáneo a la media.', icon: 'heart-pulse' },
+                    { date: 'Marzo 2026', title: 'Ingeniería en Informática', subtitle: 'Duoc UC (Ingreso)', description: 'Inicio de la formación profesional superior en tecnología. Giro estratégico de carrera.', icon: 'monitor' },
+                ];
+
+                const projectFilters = ['Todos', 'Python', 'JavaScript'];
+
+                const projectsData = [
+                    { id: 1, title: 'Analizador de Datos Salud', description: 'Script de Python para procesar estadísticas básicas de pacientes.', tags: ['Python'], github: '#', demo: '#' },
+                    { id: 2, title: 'E-commerce Placeholder', description: 'Maqueta interactiva de tienda online usando JS vanila.', tags: ['JavaScript', 'HTML'], github: '#', demo: '#' },
+                    { id: 3, title: 'Automatización Tareas', description: 'Herramienta CLI en Python para gestión de archivos escolares.', tags: ['Python'], github: '#', demo: '#' },
+                    { id: 4, title: 'Portafolio Personal', description: 'Esta misma web construida con Vue 3 CDN y Tailwind.', tags: ['Vue', 'JavaScript'], github: '#', demo: '#' },
+                ];
+
+                // --- LÓGICA FILTRADO DE PROYECTOS ---
+                const filteredProjects = computed(() => {
+                    if (activeFilter.value === 'Todos') {
+                        return projectsData;
+                    }
+                    return projectsData.filter(p => p.tags.includes(activeFilter.value));
+                });
+
+                // --- HOOKS (Al Montar) ---
+                onMounted(() => {
+                    // Inicializar AOS (Animaciones)
+                    AOS.init({
+                        duration: 800,
+                        once: true,
+                        offset: 100,
+                    });
+                    
+                    // Inicializar Lucide Icons
+                    lucide.createIcons();
+                });
+
+                return {
+                    isMobileMenuOpen,
+                    currentYear,
+                    menuItems,
+                    aboutCards,
+                    skills,
+                    timeline,
+                    projectFilters,
+                    activeFilter,
+                    filteredProjects
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
